@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Archana V. | Data Analyst Portfolio</title>
+
+<meta name="description" content="Archana V. - Aspiring Data Analyst specializing in SQL, Python, Power BI and Excel. Explore my projects, skills and experience.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --background: #080d18;
+    --surface: #101a2b;
+    --accent: #25d9e8;
+    --purple: #9275ff;
+    --white: #f4f7fc;
+    --muted: #a0aec0;
+    --border: rgba(255,255,255,0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,13,24,0.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.contact-btn, .primary-btn {
+    padding: 12px 23px;
+    border-radius: 7px;
+    background: linear-gradient(110deg, #19cddd, #8572ff);
+    color: #07101b;
+    font-weight: 700;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.contact-btn:hover, .primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(37,217,232,0.2);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: var(--accent);
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 100px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: rgba(37,217,232,0.09);
+    filter: blur(120px);
+    right: 5%;
+    top: 20%;
+    border-radius: 50%;
+}
+
+.hero-content {
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1s ease;
+}
+
+.eyebrow {
+    color: var(--accent);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(45px, 7vw, 82px);
+    line-height: 1.12;
+    margin-bottom: 20px;
+}
+
+.gradient-text {
+    background: linear-gradient(100deg, var(--accent), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.secondary-btn {
+    padding: 11px 23px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.secondary-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.social-links {
+    display: flex;
+    gap: 25px;
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.social-links a:hover {
+    color: var(--accent);
+}
+
+section {
+    padding: 105px 0;
+}
+
+.section-label {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 38px;
+    margin-bottom: 45px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-text {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.about-text p {
+    margin-bottom: 18px;
+}
+
+.info-card {
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.info-card h3 {
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    padding: 27px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+}
+
+.skill-card h3 {
+    color: var(--accent);
+    margin-bottom: 13px;
+    font-size: 18px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    transition: 0.35s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent);
+}
+
+.project-top {
+    height: 155px;
+    background: linear-gradient(135deg, #122d3c, #29204e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    color: var(--accent);
+}
+
+.project-info {
+    padding: 25px;
+}
+
+.project-info h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tags span {
+    background: rgba(37,217,232,0.09);
+    color: var(--accent);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.project-link {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.timeline {
+    border-left: 2px solid var(--accent);
+    margin-left: 10px;
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    left: -37px;
+    top: 9px;
+}
+
+.timeline-item h3 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.timeline-item h4 {
+    color: var(--accent);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.cert-card {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.cert-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.cert-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.contact-box {
+    text-align: center;
+    padding: 65px 25px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    background: linear-gradient(130deg, #101e30, #1a1733);
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 850px) {
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: #101a2b;
+        padding: 25px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .projects-grid,
+    .skills-grid,
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+
+    section {
+        padding: 75px 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="container">
+
+<a href="#home" class="logo">Archana<span>.</span></a>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#contact" class="contact-btn">Contact Me</a></li>
+</ul>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+</nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+<div class="container">
+
+<div class="hero-content">
+
+<p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+
+<h1>
+Hello, I'm <span class="gradient-text">Archana V.</span><br>
+Data Analyst
+</h1>
+
+<p class="hero-description">
+An aspiring Data Analyst passionate about transforming raw data into meaningful insights through data analysis, business intelligence and visualization.
+</p>
+
+<div class="hero-buttons">
+<a href="#projects" class="primary-btn">Explore My Projects →</a>
+<a href="#contact" class="secondary-btn">Get In Touch</a>
+</div>
+
+<div class="social-links">
+<a href="https://github.com/archanavinodkumar377-art" target="_blank">GitHub ↗</a>
+<a href="#" target="_blank">LinkedIn ↗</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container reveal">
+
+<p class="section-label">GET TO KNOW ME</p>
+<h2 class="section-title">About Me</h2>
+
+<div class="about-grid">
+
+<div class="about-text">
+
+<p>
+I am Archana V., a B.Com Co-operation student with a strong interest in Data Analytics and Business Intelligence.
+</p>
+
+<p>
+I have developed practical skills in Excel, SQL, Power BI and Python through structured training and hands-on analytical projects.
+</p>
+
+<p>
+I enjoy working with data, identifying meaningful patterns and presenting insights that support informed business decisions.
+</p>
+
+<p>
+My goal is to begin my professional journey as a Data Analyst and continuously develop my analytical and technical capabilities.
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>Professional Profile</h3>
+
+<p><strong>Specialization:</strong> Data Analytics</p>
+<p><strong>Education:</strong> B.Com Co-operation</p>
+<p><strong>Tools:</strong> Excel, SQL, Power BI, Python</p>
+<p><strong>Focus:</strong> Business Intelligence</p>
+<p><strong>Career Goal:</strong> Data Analyst</p>
+
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container reveal">
+
+<p class="section-label">WHAT I WORK WITH</p>
+<h2 class="section-title">Technical Skills</h2>
+
+<div class="skills-grid">
+
+<div class="skill-card">
+<h3>Data Analysis</h3>
+<p>Microsoft Excel, SQL, Python</p>
+</div>
+
+<div class="skill-card">
+<h3>Business Intelligence</h3>
+<p>Power BI, DAX, Data Visualization</p>
+</div>
+
+<div class="skill-card">
+<h3>Database Management</h3>
+<p>MySQL, DuckDB, SQL Queries</p>
+</div>
+
+<div class="skill-card">
+<h3>Python Libraries</h3>
+<p>Pandas, NumPy</p>
+</div>
+
+<div class="skill-card">
+<h3>Data Preparation</h3>
+<p>Data Cleaning, Power Query, Data Transformation</p>
+</div>
+
+<div class="skill-card">
+<h3>Analytical Skills</h3>
+<p>Exploratory Data Analysis, Business Insights, Reporting</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container reveal">
+
+<p class="section-label">MY WORK</p>
+<h2 class="section-title">Featured Projects</h2>
+
+<div class="projects-grid">
+
+<div class="project-card">
+
+<div class="project-top">⌘</div>
+
+<div class="project-info">
+
+<h3>Home Credit Banking Data Analytics</h3>
+
+<p>
+SQL-based banking analytics project exploring customer applications, credit history, repayment behaviour and financial risk patterns.
+</p>
+
+<div class="tags">
+<span>SQL</span>
+<span>Python</span>
+<span>DuckDB</span>
+<span>Data Analytics</span>
+</div>
+
+<a class="project-link" href="https://github.com/archanavinodkumar377-art/home-credit-banking-data-analytics" target="_blank">
+View Source Code ↗
+</a>
+
+</div>
+</div>
+
+<div class="project-card">
+
+<div class="project-top">▥</div>
+
+<div class="project-info">
+
+<h3>Retail Sales Analytics</h3>
+
+<p>
+Power BI project developed during my Nest Digital internship, focusing on retail sales performance, customer behaviour and business reporting.
+</p>
+
+<div class="tags">
+<span>Power BI</span>
+<span>DAX</span>
+<span>Data Modelling</span>
+<span>Visualization</span>
+</div>
+
+<a class="project-link" href="https://github.com/archanavinodkumar377-art" target="_blank">
+Explore GitHub ↗
+</a>
+
+</div>
+</div>
+
+<div class="project-card">
+
+<div class="project-top">◫</div>
+
+<div class="project-info">
+
+<h3>Customer Shopping Behavior Analysis</h3>
+
+<p>
+Analysis of customer shopping patterns, sales performance and purchasing behaviour using Excel and Power BI.
+</p>
+
+<div class="tags">
+<span>Excel</span>
+<span>Power BI</span>
+<span>Data Visualization</span>
+</div>
+
+<a class="project-link" href="https://github.com/archanavinodkumar377-art" target="_blank">
+Explore GitHub ↗
+</a>
+
+</div>
+</div>
+
+<div class="project-card">
+
+<div class="project-top">⌗</div>
+
+<div class="project-info">
+
+<h3>Student Performance Data Analysis</h3>
+
+<p>
+Python-based exploratory analysis of student performance data to examine academic patterns and performance distributions.
+</p>
+
+<div class="tags">
+<span>Python</span>
+<span>Pandas</span>
+<span>NumPy</span>
+<span>EDA</span>
+</div>
+
+<a class="project-link" href="https://github.com/archanavinodkumar377-art" target="_blank">
+Explore GitHub ↗
+</a>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+<div class="container reveal">
+
+<p class="section-label">PROFESSIONAL JOURNEY</p>
+<h2 class="section-title">Experience</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+
+<h3>Retail Sales Analytics Project</h3>
+<h4>Nest Digital | Internship</h4>
+
+<p>
+Worked on a retail sales analytics project using Power BI, including data preparation, data modelling, KPI development and interactive dashboard creation.
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>Accounting Internship</h3>
+<h4>Sarin Chandran & Associates | Chartered Accountants</h4>
+
+<p>
+Gained practical exposure to accounting and financial processes, including voucher verification, bank reconciliation, GST ITC reconciliation, TDS and ledger scrutiny.
+</p>
+
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+<div class="container reveal">
+
+<p class="section-label">ACADEMIC BACKGROUND</p>
+<h2 class="section-title">Education & Certifications</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+
+<h3>Bachelor of Commerce – Co-operation</h3>
+<h4>Government College, Chittur | University of Calicut</h4>
+<p>Undergraduate degree programme.</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>AI-Driven Data Analytics</h3>
+<h4>Entri Elevate</h4>
+<p>Seven-month professional training covering Excel, Power BI, SQL and Python.</p>
+
+</div>
+
+</div>
+
+<div class="cert-grid">
+
+<div class="cert-card">
+<h3>Data Analytics Certification</h3>
+<p>Illinois Institute of Technology & NSDC – Currently Pursuing</p>
+</div>
+
+<div class="cert-card">
+<h3>AI-Driven Data Analytics Training</h3>
+<p>Entri Elevate – Completed</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container reveal">
+
+<div class="contact-box">
+
+<p class="section-label">LET'S CONNECT</p>
+
+<h2 class="section-title">Have an Opportunity?</h2>
+
+<p>
+I'm interested in connecting with professionals and exploring opportunities in Data Analytics and Business Intelligence.
+</p>
+
+<a href="mailto:YOUR_EMAIL@gmail.com" class="primary-btn">
+Contact Me →
+</a>
+
+</div>
+</div>
+</section>
+
+<footer>
+
+<div class="container">
+<p>© 2026 Archana V. | Data Analyst Portfolio</p>
+<p>Designed to showcase data, insights and professional growth.</p>
+</div>
+
+</footer>
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("show");
+    });
+});
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(section => {
+    observer.observe(section);
+});
+
+</script>
+
+</body>
+</html>
